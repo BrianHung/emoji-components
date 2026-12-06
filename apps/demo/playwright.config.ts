@@ -61,6 +61,7 @@ export default defineConfig({
     url: `http://localhost:${PORT}`,
     // With E2E_PORT set, a server already on that port belongs to another checkout
     reuseExistingServer: !BUILD && !process.env.CI && !process.env.E2E_PORT,
-    timeout: 120_000,
+    // A Next build takes longer than Vite's did
+    timeout: BUILD ? 300_000 : 120_000,
   },
 });
