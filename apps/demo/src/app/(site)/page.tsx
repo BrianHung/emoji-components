@@ -1,16 +1,16 @@
 import { DocsColumn, PageHeader } from "@brianhung/docs-ui";
-import { JsonLd, softwareLd } from "@brianhung/docs-ui/server";
+import { JsonLd, pageMetadata, softwareLd, tocOf } from "@brianhung/docs-ui/server";
 import { homeComponents } from "@/components/home/components";
 import { Hero } from "@/components/home/hero";
 import { MovedHash } from "@/components/home/moved";
 import { Highlighted } from "@/components/site/highlight";
-import { HOME, metadata as pageMetadata } from "@/lib/pages";
-import { tocOf } from "@/lib/routes";
 import { PACKAGE, REPO, site } from "@/lib/site";
 import { homePage } from "@/lib/source";
 import * as mdx from "../../../content/index.mdx?collection=docs";
 
-export const metadata = pageMetadata(HOME);
+const HOME = { path: "/", heading: site.name, title: `${site.name} · Unstyled, composable emoji picker for React`, description: "Unstyled, composable emoji picker for React." };
+
+export const metadata = pageMetadata(site, HOME);
 
 export default function Home() {
   const page = homePage();

@@ -1,4 +1,3 @@
-// Next imports an image as its data; `.src` is its URL
 import pointerUrl from "./assets/pointer.png";
 
 const TWEMOJI_BASE_URL = "https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.3/assets/svg/";

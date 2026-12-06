@@ -44,7 +44,6 @@ function CategoryTabs() {
 
 if (localStorage.getItem("demo:theme") === "dark") document.documentElement.classList.add("dark");
 
-// A page of its own, without the site's chrome (scripts/routes.ts routes it at /e2e/pages/<name>/)
 export default function Page() {
   return (
     <main className="mx-auto flex max-w-md flex-col gap-4 p-6">

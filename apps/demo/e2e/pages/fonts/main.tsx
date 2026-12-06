@@ -7,7 +7,6 @@ import { EmojiPicker, EmojiPickerContent, EmojiPickerFooter, EmojiPickerSearch }
 
 document.documentElement.dataset.emojiFont = "twemoji";
 
-// A page of its own, without the site's chrome (scripts/routes.ts routes it at /e2e/pages/<name>/)
 export default function Page() {
   return (
     <main className="p-6">

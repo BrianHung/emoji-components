@@ -143,8 +143,7 @@ const tabFromHash = () => {
 };
 
 export function GalleryPage() {
-  // The first look on the server; the hash's once hydrated, when the tabs mount again so the list
-  // scrolls to it, as it does when a page loads with it chosen
+  // The first look on the server, the hash's once hydrated: the tabs remount to scroll to it
   const [styleId, setStyleId] = React.useState(STYLES[0]!.id);
   const [hydrated, setHydrated] = React.useState(false);
   const appStyle = STYLES.find((s) => s.id === styleId)!;

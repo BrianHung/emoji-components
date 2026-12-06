@@ -24,7 +24,6 @@ const lexical = lexicalSearch();
 const search: EmojiSearch = (query, context) => ((window as { offline?: boolean }).offline ? Promise.reject(new Error("offline")) : lexical(query, context));
 const picked = (selection: { emoji: string }) => (document.getElementById("picked")!.textContent = selection.emoji);
 
-// A page of its own, without the site's chrome (scripts/routes.ts routes it at /e2e/pages/<name>/)
 export default function Page() {
   return (
     <main className="flex flex-col items-start gap-8 p-6">

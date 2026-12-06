@@ -16,11 +16,11 @@ concurrency:
 
 permissions:
   contents: write
+  packages: read
   pull-requests: write
 
 env:
-  # The docs site's chrome, @brianhung/docs-ui, is private on GitHub Packages; npm ci needs a token with read:packages
-  GITHUB_PACKAGES_TOKEN: ${{ secrets.GITHUB_PACKAGES_TOKEN }}
+  GITHUB_PACKAGES_TOKEN: ${{ secrets.GITHUB_PACKAGES_TOKEN || github.token }}
 
 jobs:
   bump:

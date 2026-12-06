@@ -55,13 +55,12 @@ export default defineConfig({
     project("perf", "perf.spec.ts", { ...desktop, colorScheme: "light" }),
   ],
   webServer: {
-    // E2E_BUILD=1 reaches scripts/routes.ts through npm run build, which then also generates the /e2e/pages/ routes
-    command: BUILD ? `npm run build && npx tsx scripts/serve.ts ${PORT}` : `npx tsx scripts/routes.ts --e2e && npx tsx scripts/assets.ts && npx next dev --webpack -p ${PORT}`,
+    // Under E2E_BUILD=1 the build also routes the test pages
+    command: BUILD ? `npm run build && npx --no docs-ui-serve ${PORT}` : `npx tsx scripts/routes.ts --e2e && npx tsx scripts/assets.ts && npx next dev --webpack -p ${PORT}`,
     cwd: here("."),
     url: `http://localhost:${PORT}`,
     // With E2E_PORT set, a server already on that port belongs to another checkout
     reuseExistingServer: !BUILD && !process.env.CI && !process.env.E2E_PORT,
-    // A Next build takes longer than Vite's did
     timeout: BUILD ? 300_000 : 120_000,
   },
 });

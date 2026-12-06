@@ -6,7 +6,7 @@
     "dev": "tsx scripts/routes.ts --e2e && tsx scripts/assets.ts && next dev --webpack -p 5199",
     "build:registry": "node scripts/build-registry.mjs",
     "build": "npm run build:registry && tsx scripts/routes.ts && tsx scripts/assets.ts && next build --webpack",
-    "start": "tsx scripts/serve.ts 5198",
+    "start": "docs-ui-serve 5198",
     "dev:worker": "wrangler dev",
     "typecheck": "tsx scripts/routes.ts --e2e && tsx scripts/assets.ts && fumadocs-mdx && tsc --noEmit && tsc --noEmit -p worker",
     "og": "node scripts/og/render-og.mjs",
@@ -25,7 +25,7 @@
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
-    "@brianhung/docs-ui": "^0.1.1",
+    "@brianhung/docs-ui": "^0.1.2",
     "@emoji-components/core": "^1.0.0-alpha.4",
     "@emoji-components/data": "^1.0.0-alpha.4",
     "@emoji-components/twemoji-font": "^1.0.0-alpha.4",

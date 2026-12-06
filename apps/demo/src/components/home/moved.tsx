@@ -2,7 +2,6 @@
 
 import * as React from "react";
 
-// Sections that moved: an old link's hash goes where its content is now
 const MOVED: Record<string, string> = { parts: "#usage", "custom-virtualizer": "/examples/virtualizer/" };
 
 export function MovedHash() {

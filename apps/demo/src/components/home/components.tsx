@@ -1,10 +1,8 @@
 import * as React from "react";
 import type { MDXComponents } from "mdx/types";
-import { H2, H3, H4, PackageManagers, Step, Steps, TabPanel, TabPanels } from "@brianhung/docs-ui";
-import { type HeadingProps, slug } from "@brianhung/docs-ui/mdx";
+import { AttrTable, H2, H3, H4, type PropRow, PropsTable } from "@brianhung/docs-ui";
+import { components, type HeadingProps, slug } from "@brianhung/docs-ui/mdx";
 import { Demo } from "@/components/site/demo";
-import { components } from "@/components/site/mdx";
-import { AttrTable, DefList, type PropRow, PropsTable } from "@/components/site/prose";
 import parts from "@/docs/api-reference.json";
 import { cn } from "@/lib/utils";
 
@@ -52,8 +50,8 @@ function PartApi({ part, props }: { part: string; props?: PropRow[] }) {
   return (
     <>
       {props?.length ? <PropsTable rows={props} /> : null}
-      {reference?.attributes.length ? <AttrTable type head={["Data attribute", "Type", "Description"]} rows={reference.attributes} /> : null}
-      {reference?.variables.length ? <AttrTable head={["CSS variable", "Default", "Description"]} rows={reference.variables} /> : null}
+      {reference?.attributes.length ? <AttrTable code type head={["Data attribute", "Type", "Description"]} rows={reference.attributes} /> : null}
+      {reference?.variables.length ? <AttrTable code head={["CSS variable", "Default", "Description"]} rows={reference.variables} /> : null}
     </>
   );
 }
@@ -66,12 +64,5 @@ export const homeComponents: MDXComponents = {
   Section,
   Demo,
   PartApi,
-  PropsTable,
-  AttrTable,
-  DefList,
-  Steps,
-  Step,
-  TabPanels,
-  TabPanel,
-  PackageManagers,
+  AttrTable: (props: React.ComponentProps<typeof AttrTable>) => <AttrTable code {...props} />,
 };

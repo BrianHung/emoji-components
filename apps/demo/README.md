@@ -7,14 +7,14 @@ The documentation site for `emoji-components`, served at [emoji.brianhung.me](ht
 From the repository root:
 
 ```sh
-export GITHUB_PACKAGES_TOKEN=$(gh auth token)   # or a token with read:packages, see below
+export GITHUB_PACKAGES_TOKEN=$(gh auth token)
 npm install
 npm run dev -w demo   # http://localhost:5199
 ```
 
-The site's chrome (header, sidebar, table of contents, code blocks, copy-page menu) comes from `@brianhung/docs-ui`, a private package on GitHub Packages that the author's other docs sites share. Installing it needs `GITHUB_PACKAGES_TOKEN`, a GitHub token with `read:packages` that can see the package; `.npmrc` at the repository root reads it from the environment. Without it `npm install` fails for the whole repository, the packages included, because npm installs every workspace. CI passes the token from a repository secret, so pull requests from forks, which get no secrets, cannot build the site.
+The site's chrome and build come from `@brianhung/docs-ui`, a private package on GitHub Packages, so `npm install` needs `GITHUB_PACKAGES_TOKEN`. CI uses the workflow token; a Cloudflare build needs a `read:packages` token as a build variable.
 
-`npm run dev` writes the routes and the Markdown files (below) and starts `next dev`. `npm run build` writes the site to `out/`, and `npm start` serves it on port 5198 as Cloudflare does (trailing slashes, `.md` and `.txt` types). To run the Worker with the built site, `npm run build && npm run dev:worker`.
+`npm run build` writes the site to `out/`, and `npm start` serves it on port 5198 as Cloudflare does. To run the Worker with the built site, `npm run build && npm run dev:worker`.
 
 Workers AI and Vectorize have no local mode, so `.env.development` points the dev pages at the deployed API (`NEXT_PUBLIC_SEARCH_API_URL`). To run the local Worker against the real bindings instead, unset it, sign in with Wrangler, and set `CLOUDFLARE_REMOTE_BINDINGS=1`.
 
@@ -22,15 +22,14 @@ Workers AI and Vectorize have no local mode, so `.env.development` points the de
 
 | Path | Contents |
 |---|---|
-| `content/` | The docs as MDX: `index.mdx` is the home page, `examples/<id>/index.mdx` an example, beside its live demo. `meta.json` orders them. |
-| `src/app/` | The App Router: `(site)/` holds the home page, the gallery, and the examples index. `scripts/routes.ts` writes one route per example (gitignored), so each page's JavaScript holds only its own demo. |
+| `content/` | The docs as MDX: `index.mdx` is the home page, `examples/<id>/index.mdx` an example beside its demo. |
+| `src/app/` | The home page, the gallery, and the examples index. `scripts/routes.ts` writes a route per example. |
 | `src/styles/<app>/` | An app style: a `picker.tsx` layout and a `scene.tsx` mockup. |
-| `src/components/` | shadcn/ui components (`ui/`), the site's parts on `@brianhung/docs-ui` (`site/`), the home page and gallery, and the Tiptap, Lexical, and typeahead integrations. |
+| `src/components/` | shadcn/ui components (`ui/`), the site's own parts (`site/`), the home page and gallery, and the Tiptap, Lexical, and typeahead integrations. |
 | `registry/` | The shadcn registry items. `aria/` holds the React Aria popover, which `tsc` skips because it needs that base. `npm run build:registry` writes the items to `public/r/` for the site and to `packages/react/r/`, which `emoji-components` ships for installs from jsDelivr. |
-| `scripts/` | `routes.ts` (the example routes, and with `--e2e` or `E2E_BUILD=1` the test pages at `/e2e/pages/<name>/`), `assets.ts` (`/docs.md`, `/examples/*.md`, `/llms.txt`, the sitemap, and the API reference, from the MDX), `serve.ts` (serves `out/`). |
-| `loaders/` | webpack loaders for what the code expects from its Vite days: `?raw`, `import.meta.glob`, and `{#id}` headings. |
+| `scripts/` | `routes.ts` (the example routes and test pages), `assets.ts` (the Markdown files, `llms.txt`, the sitemap, and the API reference). |
 | `worker/` | The Worker for `/api/*`. |
-| `scripts/og/` | OG image and video generator (`npm run og`), rendered from the test page `/e2e/pages/og/`. |
+| `scripts/og/` | OG image and video generator (`npm run og`). |
 
 ## Deploy
 

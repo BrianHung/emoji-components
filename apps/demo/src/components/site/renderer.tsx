@@ -1,15 +1,17 @@
 "use client";
 
+import { IconsProvider, type SiteIcons } from "@brianhung/docs-ui";
 import enUrl from "@emoji-components/data/en/iamcal.json?url";
 import { EmojiProvider } from "emoji-components";
+import { ArrowRightIcon, ArrowUpRightIcon, CheckIcon, ChevronDownIcon, ChevronRightIcon, CopyIcon, MenuIcon, XIcon } from "lucide-react";
 import * as React from "react";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Separator } from "@/components/ui/separator";
+import { Toaster } from "@/components/ui/toast";
 import { type EmojiFont, loadEmojiFont } from "@/lib/emoji-fonts";
 import { siteFrequents } from "@/lib/frequents";
 import { cn } from "@/lib/utils";
 
-/** How the site draws emoji: the browser's choice, the system's font, or a web font (the header's Renderer). */
 export type SiteRenderer = "auto" | "native" | EmojiFont;
 const RENDERERS: { value: SiteRenderer; label: string }[] = [
   { value: "auto", label: "Auto" },
@@ -36,14 +38,24 @@ function save(value: SiteRenderer) {
   for (const change of listeners) change();
 }
 
-/** The saved renderer; "auto" on the server and while hydrating. */
 const useSiteRenderer = () => React.useSyncExternalStore(subscribe, saved, () => "auto" as const);
 
 const RendererContext = React.createContext<"native" | "image" | "auto">("auto");
 export const useRenderer = () => React.useContext(RendererContext);
 
-/** The site's emoji: their data, the chosen renderer, and its web font. */
-export function SiteEmoji({ children }: { children: React.ReactNode }) {
+const icons: Partial<SiteIcons> = {
+  copy: () => <CopyIcon />,
+  copied: () => <CheckIcon />,
+  chevronDown: () => <ChevronDownIcon />,
+  check: () => <CheckIcon />,
+  chevronRight: ({ className }) => <ChevronRightIcon className={className} />,
+  close: () => <XIcon />,
+  menu: () => <MenuIcon />,
+  arrowRight: ({ className }) => <ArrowRightIcon className={cn(className, "size-4")} />,
+  arrowUpRight: ({ className }) => <ArrowUpRightIcon className={cn(className, "size-4")} />,
+};
+
+export function Providers({ children }: { children: React.ReactNode }) {
   const renderer = useSiteRenderer();
   React.useLayoutEffect(() => {
     const font = renderer === "twemoji" || renderer === "noto" ? renderer : undefined;
@@ -53,11 +65,14 @@ export function SiteEmoji({ children }: { children: React.ReactNode }) {
   }, [renderer]);
   const providerRenderer = renderer === "auto" ? "auto" : "native";
   return (
-    <RendererContext.Provider value={providerRenderer}>
-      <EmojiProvider data={enUrl} renderer={providerRenderer} defaultFrequents={siteFrequents}>
-        {children}
-      </EmojiProvider>
-    </RendererContext.Provider>
+    <IconsProvider icons={icons}>
+      <RendererContext.Provider value={providerRenderer}>
+        <EmojiProvider data={enUrl} renderer={providerRenderer} defaultFrequents={siteFrequents}>
+          {children}
+          <Toaster />
+        </EmojiProvider>
+      </RendererContext.Provider>
+    </IconsProvider>
   );
 }
 
@@ -81,7 +96,6 @@ function RendererSelect({ className }: { className?: string }) {
   );
 }
 
-/** The header's Renderer, before its links. */
 export function RendererAction() {
   return (
     <>
@@ -91,7 +105,6 @@ export function RendererAction() {
   );
 }
 
-/** The end of the header's menu on phones: the Renderer, and npm. */
 export function RendererSettings({ npm }: { npm: string }) {
   return (
     <div className="flex flex-col gap-3">

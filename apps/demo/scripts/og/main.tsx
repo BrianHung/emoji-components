@@ -12,7 +12,6 @@ function Frame() {
   return <OgVideo t={t} />;
 }
 
-// A page of its own, without the site's chrome (scripts/routes.ts routes it at /e2e/pages/og/)
 export default function Page() {
   return <Frame />;
 }
