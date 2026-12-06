@@ -1,24 +1,11 @@
-import * as React from "react";
-import { createRoot } from "react-dom/client";
-import type { MDXComponents, MDXContent } from "mdx/types";
-import { Code } from "./code";
-import { PageHeader } from "./copy-page";
-import { C, CodeBlockTabs, H2, H3, P, PackageManagers, Step, Steps, type CodeProps } from "./docs";
-import { DocsLayout } from "./docs-layout";
-import { SiteShell } from "./shell";
+import { H2, H3 } from "@brianhung/docs-ui";
+import { components as base, type HeadingProps, slug } from "@brianhung/docs-ui/mdx";
+import type { MDXComponents } from "mdx/types";
+import { C, P } from "./prose";
 
-const text = (node: React.ReactNode): string =>
-  typeof node === "string" || typeof node === "number" ? String(node) : Array.isArray(node) ? node.map(text).join("") : React.isValidElement<{ children?: React.ReactNode }>(node) ? text(node.props.children) : "";
-
-export const slug = (node: React.ReactNode) =>
-  text(node)
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "");
-
-export type HeadingProps = { id?: string; children: React.ReactNode };
-
+/** The examples' MDX components: the docs' own, in the site's prose. */
 export const components: MDXComponents = {
+  ...base,
   h2: ({ id, children }: HeadingProps) => (
     <H2 id={id ?? slug(children)} className="mt-8 text-xl">
       {children}
@@ -32,28 +19,4 @@ export const components: MDXComponents = {
   p: ({ children }) => <P>{children}</P>,
   code: ({ children }) => <C>{children}</C>,
   ul: ({ children }) => <ul className="ml-5 list-disc space-y-1.5 text-[15px] leading-7 text-muted-foreground">{children}</ul>,
-  hr: () => <hr className="mt-8 border-border" />,
-  Code: ({ code, label: _, ...props }: CodeProps) => <Code {...props}>{code}</Code>,
-  CodeTabs: CodeBlockTabs,
-  PackageManagers,
-  Steps,
-  Step,
 };
-
-type Frontmatter = { title: string; description: string; toc?: boolean };
-
-export function renderMdxPage({ default: Content, frontmatter }: { default: MDXContent; frontmatter: Frontmatter }, md: string, wrapper: React.ComponentType<{ children: React.ReactNode }> = React.Fragment) {
-  const Wrapper = wrapper;
-  createRoot(document.getElementById("root")!).render(
-    <SiteShell page="examples">
-      <DocsLayout toc={frontmatter.toc}>
-        <PageHeader title={frontmatter.title} description={frontmatter.description} md={md} />
-        <div className="mt-8 flex flex-col gap-4">
-          <Wrapper>
-            <Content components={components} />
-          </Wrapper>
-        </div>
-      </DocsLayout>
-    </SiteShell>,
-  );
-}

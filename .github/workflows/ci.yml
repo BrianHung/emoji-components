@@ -16,6 +16,8 @@ permissions:
 # onnxruntime-node (under @huggingface/transformers) otherwise fetches CUDA binaries from NuGet on Linux
 env:
   ONNXRUNTIME_NODE_INSTALL: skip
+  # The docs site's chrome, @brianhung/docs-ui, is private on GitHub Packages; npm ci needs a token with read:packages
+  GITHUB_PACKAGES_TOKEN: ${{ secrets.GITHUB_PACKAGES_TOKEN }}
 
 jobs:
   check:

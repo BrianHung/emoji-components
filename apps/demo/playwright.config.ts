@@ -55,7 +55,8 @@ export default defineConfig({
     project("perf", "perf.spec.ts", { ...desktop, colorScheme: "light" }),
   ],
   webServer: {
-    command: BUILD ? `npx vite build && npx vite preview --port ${PORT} --strictPort` : `npx vite --port ${PORT} --strictPort`,
+    // E2E_BUILD=1 reaches scripts/routes.ts through npm run build, which then also generates the /e2e/pages/ routes
+    command: BUILD ? `npm run build && npx tsx scripts/serve.ts ${PORT}` : `npx tsx scripts/routes.ts --e2e && npx tsx scripts/assets.ts && npx next dev --webpack -p ${PORT}`,
     cwd: here("."),
     url: `http://localhost:${PORT}`,
     // With E2E_PORT set, a server already on that port belongs to another checkout

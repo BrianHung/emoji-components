@@ -38,7 +38,9 @@
         "usePlaywrightValidDescribeCallback": "off"
       },
       "performance": {
-        "useDomNodeTextContent": "off"
+        "useDomNodeTextContent": "off",
+        // The docs site is a static export, so next/image has no optimizer to call
+        "noImgElement": "off"
       },
       "security": {
         "noDangerouslySetInnerHtml": "off"

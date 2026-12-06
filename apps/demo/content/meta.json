@@ -1,0 +1,3 @@
+{
+  "pages": ["index", "examples/semantic-search", "examples/custom-emoji", "examples/virtualizer", "examples/tiptap", "examples/lexical"]
+}

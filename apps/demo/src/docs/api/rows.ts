@@ -1,4 +1,4 @@
-import type { PropRow } from "@/components/site/docs";
+import type { PropRow } from "@/components/site/prose";
 
 type Name<P> = Extract<keyof P, string>;
 

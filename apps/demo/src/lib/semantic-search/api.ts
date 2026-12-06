@@ -1,6 +1,6 @@
 import type { EmojiSearch } from "emoji-components";
 
-const API = (import.meta.env.VITE_SEARCH_API_URL ?? "").replace(/\/$/, "");
+const API = (process.env.NEXT_PUBLIC_SEARCH_API_URL ?? "").replace(/\/$/, "");
 
 export type Backend = "embeddings" | "decision";
 type ApiStatus = "unknown" | "ok" | "unavailable";

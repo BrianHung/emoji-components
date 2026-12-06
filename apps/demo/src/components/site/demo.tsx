@@ -1,6 +1,8 @@
+"use client";
+
+import { CodeTabs, type CodeTab, codeTabsOf, Preview } from "@brianhung/docs-ui";
 import * as React from "react";
 import type { EmojiSelection } from "emoji-components";
-import { CodeTabs, Preview, codeTabsOf, type CodeTab } from "./docs";
 import { usePickedEmoji } from "./picked";
 
 type Module = Record<string, React.ComponentType<{ onSelect: (selection: EmojiSelection) => void }>>;

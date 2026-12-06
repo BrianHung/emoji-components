@@ -9,3 +9,19 @@ e2e/.results/
 e2e/.report/
 
 e2e/__snapshots__/visual.spec.ts/
+
+# Next.js: the build, the static site, and what scripts/routes.ts, scripts/assets.ts and Fumadocs generate
+.next/
+out/
+.source/
+next-env.d.ts
+src/app/(site)/examples/*/
+src/app/(e2e)/
+src/docs/api-reference.json
+public/docs.md
+public/examples.md
+public/examples/
+public/llms.txt
+public/robots.txt
+public/sitemap.xml
+tsconfig.tsbuildinfo

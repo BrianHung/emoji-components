@@ -4,6 +4,9 @@
 @import "emoji-components/tokens.css";
 @import "emoji-components/theme.css";
 
+/* The docs' chrome, from @brianhung/docs-ui */
+@source "../../../node_modules/@brianhung/docs-ui/src";
+
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {

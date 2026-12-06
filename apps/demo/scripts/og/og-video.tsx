@@ -1,3 +1,4 @@
+// Next imports an image as its data; `.src` is its URL
 import pointerUrl from "./assets/pointer.png";
 
 const TWEMOJI_BASE_URL = "https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.3/assets/svg/";
@@ -47,7 +48,7 @@ function Pointer({ x, y, pressed, away }: { x: number; y: number; pressed: boole
   const k = 0.62;
   return (
     <img
-      src={pointerUrl}
+      src={pointerUrl.src}
       alt=""
       width={POINTER.width * k}
       height={POINTER.height * k}

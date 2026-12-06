@@ -1,10 +1,10 @@
-import { createRoot } from "react-dom/client";
+"use client";
+
 import en from "@emoji-components/data/en/iamcal.json?url";
 import { EmojiPicker, EmojiProvider, useEmojiPickerCategories, useEmojiLabels, useEmojiSkinTone, type SkinToneValue } from "emoji-components";
 import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import "@/globals.css";
 import { siteFrequents } from "@/lib/frequents";
 
 function SkinToneMenu() {
@@ -44,25 +44,28 @@ function CategoryTabs() {
 
 if (localStorage.getItem("demo:theme") === "dark") document.documentElement.classList.add("dark");
 
-createRoot(document.getElementById("root")!).render(
-  <main className="mx-auto flex max-w-md flex-col gap-4 p-6">
-    <h1 className="text-lg font-semibold">Swapped parts</h1>
-    <EmojiProvider data={en} defaultFrequents={siteFrequents}>
-      <EmojiPicker.Root defaultCollapsedCategories={["flags"]} className="flex h-[420px] flex-col gap-2 rounded-xl border border-border bg-popover p-2 text-popover-foreground [--emoji-picker-emoji-size:24px]">
-        <div className="flex items-center gap-2">
-          <div className="flex-1">
-            <EmojiPicker.Search>
-              <EmojiPicker.SearchInput className="h-8 w-full rounded-md border border-input bg-transparent px-2 text-sm outline-none" />
-              <EmojiPicker.SearchClear />
-            </EmojiPicker.Search>
+// A page of its own, without the site's chrome (scripts/routes.ts routes it at /e2e/pages/<name>/)
+export default function Page() {
+  return (
+    <main className="mx-auto flex max-w-md flex-col gap-4 p-6">
+      <h1 className="text-lg font-semibold">Swapped parts</h1>
+      <EmojiProvider data={en} defaultFrequents={siteFrequents}>
+        <EmojiPicker.Root defaultCollapsedCategories={["flags"]} className="flex h-[420px] flex-col gap-2 rounded-xl border border-border bg-popover p-2 text-popover-foreground [--emoji-picker-emoji-size:24px]">
+          <div className="flex items-center gap-2">
+            <div className="flex-1">
+              <EmojiPicker.Search>
+                <EmojiPicker.SearchInput className="h-8 w-full rounded-md border border-input bg-transparent px-2 text-sm outline-none" />
+                <EmojiPicker.SearchClear />
+              </EmojiPicker.Search>
+            </div>
+            <SkinToneMenu />
           </div>
-          <SkinToneMenu />
-        </div>
-        <CategoryTabs />
-        <EmojiPicker.Viewport className="relative flex-1">
-          <EmojiPicker.List renderEmptyState={({ status }) => (status === "empty" ? "No emoji found." : null)} />
-        </EmojiPicker.Viewport>
-      </EmojiPicker.Root>
-    </EmojiProvider>
-  </main>,
-);
+          <CategoryTabs />
+          <EmojiPicker.Viewport className="relative flex-1">
+            <EmojiPicker.List renderEmptyState={({ status }) => (status === "empty" ? "No emoji found." : null)} />
+          </EmojiPicker.Viewport>
+        </EmojiPicker.Root>
+      </EmojiProvider>
+    </main>
+  );
+}
