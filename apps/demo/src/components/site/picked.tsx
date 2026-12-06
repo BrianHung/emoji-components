@@ -1,3 +1,5 @@
+"use client";
+
 import * as React from "react";
 import { Emoji, type EmojiSelection } from "emoji-components";
 import { toast } from "@/components/ui/toast";

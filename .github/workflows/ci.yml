@@ -12,10 +12,12 @@ concurrency:
 
 permissions:
   contents: read
+  packages: read
 
 # onnxruntime-node (under @huggingface/transformers) otherwise fetches CUDA binaries from NuGet on Linux
 env:
   ONNXRUNTIME_NODE_INSTALL: skip
+  GITHUB_PACKAGES_TOKEN: ${{ secrets.GITHUB_PACKAGES_TOKEN || github.token }}
 
 jobs:
   check:

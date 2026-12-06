@@ -1,12 +1,9 @@
-import { execFileSync } from "node:child_process";
 import { statSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { chromium } from "@playwright/test";
 import sharp from "sharp";
-import { preview } from "vite";
+import { startSite } from "./test-site.mjs";
 
-process.env.E2E_BUILD = "1";
-const root = fileURLToPath(new URL("../", import.meta.url));
 const out = fileURLToPath(new URL("../../../.github/assets/picker.svg", import.meta.url));
 const GAP = 24;
 const WIDTH = 1000;
@@ -17,8 +14,7 @@ const BACKGROUND_DARK = "#151b23";
 const shots = [];
 const port = Number(process.env.E2E_PORT) || 5661;
 
-execFileSync("npx", ["vite", "build"], { cwd: root, stdio: "inherit" });
-const server = await preview({ root, preview: { port, strictPort: true } });
+const server = await startSite({ port, build: true });
 const browser = await chromium.launch();
 
 for (const colorScheme of ["light", "dark"]) {
@@ -38,7 +34,7 @@ for (const colorScheme of ["light", "dark"]) {
 }
 
 await browser.close();
-await server.close();
+server.close();
 
 const width = WIDTH;
 const left = (WIDTH - (shots[0].info.width + shots[1].info.width) / 2 - GAP) / 2;

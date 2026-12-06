@@ -1,24 +1,23 @@
 import { chromium } from "@playwright/test";
 import sharp from "sharp";
-import { createServer } from "vite";
 import { execFileSync } from "node:child_process";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { startSite } from "../test-site.mjs";
 
 const pub = (file) => fileURLToPath(new URL(`../../public/${file}`, import.meta.url));
 const DURATION = 6;
 const FPS = 30;
 
-const server = await createServer({ root: fileURLToPath(new URL("../..", import.meta.url)), server: { port: 5390, strictPort: false } });
-await server.listen();
+const server = await startSite({ port: Number(process.env.E2E_PORT) || 5390 });
 const browser = await chromium.launch({ channel: "chrome", headless: true });
 const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 2 });
 const frame = () => page.locator("[data-og]").screenshot();
 const loaded = () => page.waitForFunction(() => "setOgTime" in window && [...document.images].every((img) => img.complete && img.naturalWidth));
 
-await page.goto(new URL("scripts/og/", server.resolvedUrls.local[0]).href, { waitUntil: "domcontentloaded" });
+await page.goto(`${server.url}/e2e/pages/og/`, { waitUntil: "domcontentloaded" });
 await loaded();
 await page.evaluate(() => document.fonts.ready);
 await page.waitForTimeout(800);
@@ -38,7 +37,7 @@ for (let i = 0; i < DURATION * FPS; i++) {
 execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-framerate", String(FPS), "-i", join(frames, "%04d.png"), "-c:v", "libx264", "-preset", "slow", "-crf", "24", "-pix_fmt", "yuv420p", "-movflags", "+faststart", pub("og.mp4")]);
 rmSync(frames, { recursive: true });
 await browser.close();
-await server.close();
+server.close();
 
 const twemoji = Buffer.from(await (await fetch("https://cdn.jsdelivr.net/gh/jdecked/twemoji@17.0.3/assets/svg/1faea.svg")).arrayBuffer());
 const svg = sharp(twemoji, { density: 512 });

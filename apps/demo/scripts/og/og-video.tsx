@@ -47,7 +47,7 @@ function Pointer({ x, y, pressed, away }: { x: number; y: number; pressed: boole
   const k = 0.62;
   return (
     <img
-      src={pointerUrl}
+      src={pointerUrl.src}
       alt=""
       width={POINTER.width * k}
       height={POINTER.height * k}

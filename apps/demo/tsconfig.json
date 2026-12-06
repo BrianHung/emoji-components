@@ -12,8 +12,9 @@
     "isolatedModules": true,
     "skipLibCheck": true,
     "noEmit": true,
-    "types": ["vite/client", "node", "mdx"],
+    "types": ["node", "mdx", "@brianhung/docs-ui/env"],
     "paths": {
+      "collections/*": ["./.source/*"],
       "@/registry/*": ["./registry/*"],
       "@/components/ui/emoji-picker": ["./registry/emoji-picker.tsx"],
       "@/components/ui/emoji-picker-popover": ["./registry/emoji-picker-popover.tsx"],
@@ -23,8 +24,16 @@
       "@/hooks/use-emoji-tiptap": ["./registry/use-emoji-tiptap.ts"],
       "@/hooks/use-emoji-lexical": ["./registry/use-emoji-lexical.ts"],
       "@/*": ["./src/*"]
-    }
+    },
+    "allowJs": true,
+    "esModuleInterop": true,
+    "incremental": true,
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ]
   },
-  "include": ["src", "registry", "scripts", "plugins", "e2e", "../../examples", "playwright.config.ts", "vite.config.ts"],
+  "include": ["next-env.d.ts", "src", "content", "registry", "scripts", "e2e", "../../examples", "playwright.config.ts", "next.config.ts", "source.config.ts", ".source/**/*.ts", ".next/types/**/*.ts", ".next/dev/types/**/*.ts"],
   "exclude": ["registry/aria"]
 }

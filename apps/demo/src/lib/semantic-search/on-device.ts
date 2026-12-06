@@ -32,7 +32,7 @@ export function loadOnDevice() {
     }
   };
   setStatus({ state: "loading" });
-  const base = import.meta.env.BASE_URL;
+  const base = "/";
   worker.postMessage({ type: "load", model: MODEL, index: `${base}embeddings/emoji.i8`, custom: `${base}embeddings/custom.i8` } satisfies WorkerRequest);
 }
 

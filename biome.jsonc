@@ -38,7 +38,9 @@
         "usePlaywrightValidDescribeCallback": "off"
       },
       "performance": {
-        "useDomNodeTextContent": "off"
+        "useDomNodeTextContent": "off",
+        // A static export: next/image has no optimizer
+        "noImgElement": "off"
       },
       "security": {
         "noDangerouslySetInnerHtml": "off"

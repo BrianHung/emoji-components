@@ -12,6 +12,10 @@ concurrency:
 
 permissions:
   contents: read
+  packages: read
+
+env:
+  GITHUB_PACKAGES_TOKEN: ${{ secrets.GITHUB_PACKAGES_TOKEN || github.token }}
 
 jobs:
   voiceover:

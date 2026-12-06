@@ -4,6 +4,8 @@
 @import "emoji-components/tokens.css";
 @import "emoji-components/theme.css";
 
+@source "../../../node_modules/@brianhung/docs-ui/src";
+
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
@@ -31,6 +33,13 @@
   --imessage-blue: #0a84ff;
   --imessage-gray: #e9e9eb;
   --imessage-gray-fg: #000;
+  --docs-prose: var(--muted-foreground);
+  --docs-prose-leading: 1.75rem;
+  --docs-code-radius: calc(var(--radius) - 2px);
+  --docs-code-x: 0.375rem;
+  --docs-code-y: 0.125rem;
+  --docs-code-size: 13px;
+  --docs-code-wrap: nowrap;
   color-scheme: light;
 }
 .dark {

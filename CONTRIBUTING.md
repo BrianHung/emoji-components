@@ -15,6 +15,8 @@
 
 Run these from the repository root.
 
+`npm install` needs `GITHUB_PACKAGES_TOKEN`, a GitHub token with `read:packages`, because the site's chrome is a private package on GitHub Packages (see [apps/demo/README.md](apps/demo/README.md#run-locally)): `export GITHUB_PACKAGES_TOKEN=$(gh auth token)`.
+
 ```bash
 npm install
 npm run dev            # the site at http://localhost:5199

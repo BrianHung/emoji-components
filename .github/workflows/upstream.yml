@@ -16,7 +16,11 @@ concurrency:
 
 permissions:
   contents: write
+  packages: read
   pull-requests: write
+
+env:
+  GITHUB_PACKAGES_TOKEN: ${{ secrets.GITHUB_PACKAGES_TOKEN || github.token }}
 
 jobs:
   bump:
