@@ -66,6 +66,15 @@ describe("Root keyboard", () => {
     expect(document.activeElement).toBe(input);
   });
 
+  it("picks on Tab from an editor's text that completes from the grid, a textbox with aria-autocomplete and no aria-expanded", () => {
+    const onSelect = vi.fn();
+    const { input } = mount({ onSelect });
+    input.setAttribute("aria-autocomplete", "list");
+    press(input, "ArrowRight");
+    press(input, "Tab");
+    expect(onSelect).toHaveBeenLastCalledWith(expect.objectContaining({ unified: "1f600" }), expect.anything());
+  });
+
   it("previews the highlighted emoji with its skin tone, in Preview and useEmojiPickerHighlight", () => {
     const Readout = () => <output>{useEmojiPickerHighlight().unified}</output>;
     const input = document.body.appendChild(document.createElement("input"));
