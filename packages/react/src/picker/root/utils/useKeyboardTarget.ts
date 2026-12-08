@@ -7,8 +7,10 @@ import { syncAriaAttributes } from "@emoji-components/core/internal";
 import type { ListHandle } from "../EmojiPickerRootContext";
 import { hasModifier } from "../../../internals/usePickerKeyDown";
 
-// A combobox with its popup open accepts on Tab, as the typeahead's own menus do
-const accepts = (el: HTMLElement) => el.getAttribute("aria-expanded") === "true";
+// A text that completes from the grid accepts on Tab, as the typeahead's own menus do: a combobox with its popup open, or a
+// textbox that says it completes from a list (an editor's text stays a textbox, which takes no aria-expanded). A plain field's Tab moves focus on
+const completes = new Set(["list", "both"]);
+const accepts = (el: HTMLElement) => el.getAttribute("aria-expanded") === "true" || completes.has(el.getAttribute("aria-autocomplete") ?? "");
 
 // An editor the app renders drives the grid: its arrows move the highlight, Enter picks, and it carries the listbox's ARIA while mounted
 function bind(el: HTMLElement, state: EmojiPickerStore<React.ReactNode>, list: React.RefObject<ListHandle | null>) {
